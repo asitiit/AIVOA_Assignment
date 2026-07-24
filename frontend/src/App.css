@@ -1,0 +1,843 @@
+/* ==========================================
+   GOOGLE INTER FONT (Mandatory)
+========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ==========================================
+   CSS CUSTOM PROPERTIES (Pharma/Medical Blue)
+========================================== */
+
+:root {
+  /* Primary colors – Blue (Pharma QMS) */
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-gradient-start: #2563eb;
+  --primary-gradient-end: #2563eb;
+  --primary-hover-start: #1d4ed8;
+  --primary-hover-end: #1d4ed8;
+
+  /* Surfaces */
+  --surface: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.85);
+  --surface-muted: #f8fafc;
+  --surface-disabled: #cbd5e1;
+
+  /* Text */
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+
+  /* Borders & hover */
+  --border-light: #e5e7eb;
+  --bg-hover: #eef2ff;
+
+  /* Danger */
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+
+  /* Scrollbar */
+  --scrollbar-thumb: #93c5fd;
+  --scrollbar-track: transparent;
+
+  /* Focus */
+  --focus-outline: #93c5fd;
+
+  /* Shadows */
+  --shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 18px 45px rgba(0, 0, 0, 0.1);
+
+  /* Radii – enterprise style */
+  --radius: 14px;
+
+  /* Body */
+  --body-bg: #f8fafc;
+
+  /* Button shadows */
+  --btn-shadow: 0 10px 20px rgba(37, 99, 235, 0.35);
+  --action-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  --action-shadow-hover: 0 8px 20px rgba(37, 99, 235, 0.3);
+  --danger-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+  --danger-shadow-hover: 0 8px 20px rgba(239, 68, 68, 0.3);
+
+  /* Transitions */
+  --transition-color: color 0.3s ease;
+  --transition-bg: background 0.3s ease;
+  --transition-shadow: box-shadow 0.25s ease;
+  --transition-transform: transform 0.25s ease;
+}
+
+/* ==========================================
+   DARK THEME – via data attribute
+========================================== */
+
+[data-theme="dark"] {
+  --surface: #111827;
+  --surface-glass: rgba(17, 24, 39, 0.85);
+  --surface-muted: #1f2937;
+  --surface-disabled: #374151;
+
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+
+  --body-bg: #0f172a;
+
+  --border-light: #374151;
+  --bg-hover: #1e293b;
+
+  --scrollbar-thumb: #2563eb;
+
+  --shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 18px 45px rgba(0, 0, 0, 0.5);
+
+  --btn-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
+  --action-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+  --action-shadow-hover: 0 8px 20px rgba(37, 99, 235, 0.25);
+  --danger-shadow: 0 4px 12px rgba(239, 68, 68, 0.15);
+  --danger-shadow-hover: 0 8px 20px rgba(239, 68, 68, 0.25);
+}
+
+/* ==========================================
+   DARK THEME – via system preference
+========================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #111827;
+    --surface-glass: rgba(17, 24, 39, 0.85);
+    --surface-muted: #1f2937;
+    --surface-disabled: #374151;
+
+    --text-primary: #f9fafb;
+    --text-secondary: #d1d5db;
+    --text-muted: #9ca3af;
+
+    --body-bg: #0f172a;
+
+    --border-light: #374151;
+    --bg-hover: #1e293b;
+
+    --scrollbar-thumb: #2563eb;
+
+    --shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    --shadow-hover: 0 18px 45px rgba(0, 0, 0, 0.5);
+
+    --btn-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
+    --action-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+    --action-shadow-hover: 0 8px 20px rgba(37, 99, 235, 0.25);
+    --danger-shadow: 0 4px 12px rgba(239, 68, 68, 0.15);
+    --danger-shadow-hover: 0 8px 20px rgba(239, 68, 68, 0.25);
+  }
+}
+
+/* ==========================================
+   GLOBAL
+========================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--body-bg);
+  color: var(--text-primary);
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  transition: background 0.4s ease;
+}
+
+/* ✅ Placeholder styling for dark mode */
+::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+/* ==========================================
+   CONTAINER
+========================================== */
+
+.container {
+  max-width: 1400px;
+  margin: auto;
+  padding: 35px 25px;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   TITLE & SUBTITLE
+========================================== */
+
+.title {
+  text-align: center;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+  transition: var(--transition-color);
+}
+
+.subtitle {
+  text-align: center;
+  margin-top: 12px;
+  margin-bottom: 35px;
+  color: var(--text-muted);
+  font-size: 18px;
+  transition: var(--transition-color);
+}
+
+/* ==========================================
+   MAIN LAYOUT – Complaint & AI panels
+========================================== */
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 30px;
+  align-items: start;
+}
+
+/* ==========================================
+   COMPLAINT MANAGEMENT MODULE
+========================================== */
+
+.complaint-panel,
+.ai-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius);
+  padding: 35px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+}
+
+.ai-panel {
+  border-top: 4px solid var(--primary);
+}
+
+.complaint-panel:hover,
+.ai-panel:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.complaint-panel h3 {
+  margin-top: 20px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* INPUTS */
+.form-input,
+.form-textarea,
+.ai-textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 15px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.ai-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-textarea,
+.ai-textarea {
+  resize: vertical;
+}
+
+/* BUTTONS – Pharmaceutical software style */
+.btn-save,
+.btn-extract {
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(
+    90deg,
+    var(--primary-gradient-start),
+    var(--primary-gradient-end)
+  );
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-save:hover,
+.btn-extract:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--btn-shadow);
+  background: linear-gradient(
+    90deg,
+    var(--primary-hover-start),
+    var(--primary-hover-end)
+  );
+}
+
+.btn-save:disabled,
+.btn-extract:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  background: var(--surface-disabled);
+}
+
+/* AI INFORMATION BOX */
+.assistant-box {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  background: var(--surface-muted);
+  border-left: 5px solid var(--primary);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* FILE DISPLAY */
+.selected-file {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg-hover);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ==========================================
+   DROP ZONE – Enterprise style
+========================================== */
+
+.drop-zone {
+  border: 2px dashed var(--border-light);
+  border-radius: 16px;
+  padding: 35px 20px;
+  text-align: center;
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+}
+
+.drop-zone.active {
+  background: var(--bg-hover);
+  border-color: var(--primary);
+  transform: scale(1.01);
+}
+
+.drop-zone p {
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+.drop-zone p:last-child {
+  margin-bottom: 0;
+}
+
+/* ✅ Removed hidden input style – not needed */
+
+/* ==========================================
+   STATUS BADGE (Bonus – for future use)
+========================================== */
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #dcfce7;
+  color: #166534;
+  margin-top: 10px;
+}
+
+/* ==========================================
+   COMPLAINT ID BADGE
+========================================== */
+
+.complaint-id {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+[data-theme="dark"] .complaint-id {
+  background: #1e3a8a;
+  color: #dbeafe;
+}
+
+/* ==========================================
+   SEVERITY BADGE
+========================================== */
+
+.severity-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.severity-badge.major {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.severity-badge.minor {
+  background: #fefce8;
+  color: #ca8a04;
+}
+
+.severity-badge.critical {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.severity-badge.low {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+[data-theme="dark"] .severity-badge.major {
+  background: #7f1d1d;
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .severity-badge.minor {
+  background: #713f12;
+  color: #fcd34d;
+}
+
+[data-theme="dark"] .severity-badge.critical {
+  background: #991b1b;
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .severity-badge.low {
+  background: #064e3b;
+  color: #6ee7b7;
+}
+
+/* ==========================================
+   HISTORY CARD
+========================================== */
+
+.history-card {
+  margin-top: 2rem;
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius);
+  padding: 25px;
+  box-shadow: var(--shadow);
+  max-height: 450px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+}
+
+.history-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ==========================================
+   HISTORY ITEM
+========================================== */
+
+.history-item {
+  padding: 16px 18px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  background: var(--surface-muted);
+  border: 1px solid transparent;
+  cursor: default;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.history-item:hover {
+  background: var(--surface);
+  border-color: var(--primary);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ==========================================
+   HISTORY ROW
+========================================== */
+
+.history-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ==========================================
+   HISTORY CONTENT – Compact text
+========================================== */
+
+.history-content {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.history-content strong {
+  color: var(--text-primary);
+  font-size: 17px;
+}
+
+.history-content small {
+  color: var(--text-muted);
+  word-break: break-word; /* ✅ Prevent overflow from long descriptions */
+}
+
+/* ==========================================
+   ACTION BUTTONS (for history delete)
+========================================== */
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, color 0.3s;
+  box-shadow: var(--action-shadow);
+}
+
+.action-btn:active {
+  transform: translateY(0);
+}
+
+.action-btn.danger {
+  background: var(--danger);
+  color: var(--surface);
+  border: none;
+  padding: 9px 18px;
+  min-width: 80px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  box-shadow: var(--danger-shadow);
+}
+
+.action-btn.danger:hover {
+  background: var(--danger-hover);
+  box-shadow: var(--danger-shadow-hover);
+}
+
+/* ==========================================
+   FOCUS VISIBILITY
+========================================== */
+
+.action-btn:focus-visible,
+.btn-save:focus-visible,
+.btn-extract:focus-visible {
+  outline: 3px solid var(--focus-outline);
+  outline-offset: 2px;
+}
+
+.history-item:focus-visible {
+  outline: 3px solid var(--focus-outline);
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   LOADING
+========================================== */
+
+.loading {
+  margin-top: 20px;
+  color: var(--primary-hover);
+  font-weight: bold;
+  text-align: center;
+  animation: pulse 1s infinite;
+  transition: var(--transition-color);
+}
+
+@keyframes pulse {
+  0% { opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+/* ==========================================
+   ERROR
+========================================== */
+
+.error {
+  margin-top: 20px;
+  color: var(--danger);
+  font-weight: bold;
+  text-align: center;
+  transition: var(--transition-color);
+}
+
+/* ==========================================
+   PROGRESS BAR
+========================================== */
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: var(--border-light);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--primary-gradient-start),
+    var(--primary-gradient-end)
+  );
+  transition: width 0.4s ease;
+  border-radius: 20px; /* ✅ Rounded fill edge */
+}
+
+.progress-text {
+  text-align: center;
+  margin-top: 10px;
+  font-weight: bold;
+  color: var(--primary);
+  transition: var(--transition-color);
+}
+
+/* ==========================================
+   CUSTOM SCROLLBAR
+========================================== */
+
+.history-card::-webkit-scrollbar {
+  width: 8px;
+}
+
+.history-card::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 20px;
+  transition: background 0.3s ease;
+}
+
+.history-card::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 900px) {
+  .container {
+    padding: 25px 15px;
+  }
+
+  .main-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+
+  .complaint-panel,
+  .ai-panel {
+    padding: 25px;
+  }
+
+  .drop-zone {
+    padding: 25px 15px;
+  }
+
+  .history-card {
+    padding: 20px;
+    max-height: 300px;
+  }
+
+  .action-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .form-input,
+  .form-textarea,
+  .ai-textarea {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .btn-save,
+  .btn-extract {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .complaint-panel h3 {
+    font-size: 13px;
+  }
+
+  .history-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-btn.danger {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================
+   ALL HOVER EFFECTS (only on hover-capable devices)
+========================================== */
+
+@media (hover: hover) {
+  .drop-zone:hover {
+    background: var(--bg-hover);
+    border-color: var(--primary);
+  }
+
+  .action-btn:hover {
+    transform: translateY(-2px);
+    background: var(--primary-hover);
+    box-shadow: var(--action-shadow-hover);
+  }
+
+  .action-btn.danger:hover {
+    background: var(--danger-hover);
+    box-shadow: var(--danger-shadow-hover);
+  }
+
+  .history-item:hover {
+    background: var(--surface);
+    border-color: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .complaint-panel:hover,
+  .ai-panel:hover,
+  .history-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+  }
+}
+
+/* ==========================================
+   ✅ NEW CLASSES – Already added previously
+========================================== */
+
+/* PANEL TITLE */
+.panel-title {
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+  letter-spacing: -0.3px; /* ✅ Better on mobile */
+}
+
+/* SUPPORTED TEXT */
+.supported-text {
+  font-size: 13px !important;
+  color: var(--text-muted) !important;
+  margin-top: 10px;
+}
+
+/* PROFESSIONAL DIVIDER */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border-light);
+  margin: 25px 0;
+}
+
+/* PROGRESS WRAPPER */
+.progress {
+  margin-top: 20px;
+}
+
+/* BACKEND OFFLINE WARNING */
+.backend-offline-warning {
+  margin: 20px auto;
+  padding: 15px 20px;
+  max-width: 800px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border-left: 5px solid #ef4444;
+  border-radius: 10px;
+  font-weight: 600;
+  text-align: center;
+  animation: fadeIn 0.4s ease; /* ✅ Smooth appearance */
+}
+
+[data-theme="dark"] .backend-offline-warning {
+  background: #450a0a;
+  color: #fecaca;
+}
